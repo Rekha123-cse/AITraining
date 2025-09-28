@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Content Creation & Automation Training</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .program-overview {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+
+        .program-overview h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .module-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+
+        .module-content {
+            padding: 20px;
+        }
+
+        .module-content ul {
+            list-style-type: none;
+        }
+
+        .module-content li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .module-content li:last-child {
+            border-bottom: none;
+        }
+
+        .module-content li i {
+            color: var(--success);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+
+        .benefits {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+
+        .benefits h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .benefit-item {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .cta-section {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Footer Styles */
+        footer {
+            background: linear-gradient(to right, #2c3e50, #34495e);
+            color: white;
+            padding: 40px 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #4cc9f0;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: #4cc9f0;
+            width: 20px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close-button:hover {
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2);
+        }
+
+        .submit-button {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .thank-you-message {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+
+        .thank-you-message i {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+
+        .thank-you-message h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        /* Admin Panel Styles */
+        .admin-panel {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+            display: none;
+        }
+        
+        .admin-panel h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .admin-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .admin-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .admin-button:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .registrations-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            overflow-x: auto;
+            display: block;
+        }
+        
+        .registrations-table th, .registrations-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .registrations-table th {
+            background-color: var(--light);
+            color: var(--secondary);
+        }
+        
+        .registrations-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .show-admin {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-controls {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>AI Training & Awareness Program</h1>
+            <p>Master the tools and techniques to revolutionize your workflow with artificial intelligence</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="program-overview">
+            <h2>Program Overview</h2>
+            <p>This comprehensive training program will equip you with the skills to leverage AI for content creation, marketing automation, and productivity enhancement. You'll learn to use cutting-edge AI tools to streamline workflows, create engaging content, and drive business growth.</p>
+        </section>
+
+        <section class="modules-grid">
+            <!-- Module 1 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>Organization & Planning</h3>
+                </div>
+                <div class="module-content">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> AI-powered scheduling & meeting management</li>
+                        <li><i class="fas fa-check-circle"></i> Extracting action items from meeting notes</li>
+                        <li><i class="fas fa-check-circle"></i> Automated project planning and tracking</li>
+                        <li><i class="fas fa-check-circle"></i> Intelligent calendar optimization</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Module 2 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3>Content Creation</h3>
+                </div>
+                <div class="module-content">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Blog post creation & optimization</li>
+                        <li><i class="fas fa-check-circle"></i> Article writing and editing</li>
+                        <li><i class="fas fa-check-circle"></i> Book outlining and drafting</li>
+                        <li><i class="fas fa-check-circle"></i> Content strategy development</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Module 3 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon"><i class="fas fa-palette"></i></div>
+                    <h3>Visual Content Creation</h3>
+                </div>
+                <div class="module-content">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> AI-powered poster and image creation</li>
+                        <li><i class="fas fa-check-circle"></i> 3D image generation and editing</li>
+                        <li><i class="fas fa-check-circle"></i> Video creation and editing automation</li>
+                        <li><i class="fas fa-check-circle"></i> Visual content optimization</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Module 4 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h3>Marketing & Advertising</h3>
+                </div>
+                <div class="module-content">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Email automation and personalization</li>
+                        <li><i class="fas fa-check-circle"></i> Social media post creation and scheduling</li>
+                        <li><i class="fas fa-check-circle"></i> Ad copy creation and optimization</li>
+                        <li><i class="fas fa-check-circle"></i> Influencer marketing strategies</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Module 5 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Digital Presence</h3>
+                </div>
+                <div class="module-content">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Website creation and optimization</li>
+                        <li><i class="fas fa-check-circle"></i> E-commerce catalog management</li>
+                        <li><i class="fas fa-check-circle"></i> Product description generation</li>
+                        <li><i class="fas fa-check-circle"></i> SEO optimization techniques</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Module 6 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon"><i class="fas fa-language"></i></div>
+                    <h3>Language & Research</h3>
+                </div>
+                <div class="module-content">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Multi-language translation and localization</li>
+                        <li><i class="fas fa-check-circle"></i> Research document summarization</li>
+                        <li><i class="fas fa-check-circle"></i> Information extraction and analysis</li>
+                        <li><i class="fas fa-check-circle"></i> Content adaptation for different audiences</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="benefits">
+            <h2>Training Benefits</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-clock"></i></div>
+                    <h3>Time Savings</h3>
+                    <p>Reduce content creation time by up to 70% with AI automation</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Increased Productivity</h3>
+                    <p>Accomplish more in less time with streamlined workflows</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Enhanced Creativity</h3>
+                    <p>Leverage AI to generate innovative ideas and content</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-expand-arrows-alt"></i></div>
+                    <h3>Scalability</h3>
+                    <p>Scale your content production without increasing resources</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Ready to Transform Your Workflow with AI?</h2>
+            <p>Join our comprehensive training program and master the future of content creation and automation</p>
+            <button class="cta-button" id="enrollButton">Enroll Now</button>
+        </section>
+
+        <!-- Admin Panel -->
+        <section class="admin-panel" id="adminPanel">
+            <h2>Registration Data Administration</h2>
+            <div class="admin-controls">
+                <button class="admin-button" id="viewRegistrations">View Registrations</button>
+                <button class="admin-button" id="exportExcel">Export to Excel</button>
+                <button class="admin-button" id="clearData">Clear All Data</button>
+            </div>
+            <div id="registrationsContainer"></div>
+        </section>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="modal" id="registrationModal">
+        <div class="modal-content">
+            <span class="close-button" id="closeModal">&times;</span>
+            <h2>Registration Form</h2>
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="jobType">Job Type</label>
+                    <select id="jobType" name="jobType" required>
+                        <option value="">Select your job type</option>
+                        <option value="Teacher/Educator">Teacher/Educator</option>
+                        <option value="Marketing Professional">Marketing Professional</option>
+                        <option value="Content Creator">Content Creator</option>
+                        <option value="Business Owner">Business Owner</option>
+                        <option value="Student">Student</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Contact Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <button type="submit" class="submit-button">Register Now</button>
+            </form>
+            
+            <div class="thank-you-message" id="thankYouMessage">
+                <i class="fas fa-check-circle"></i>
+                <h3>Thank You for Registration!</h3>
+                <p>Your registration has been successfully submitted. We will contact you shortly with further details.</p>
+            </div>
+        </div>
+    </div>
+
+    <button class="show-admin" id="showAdminButton">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <!-- Enhanced Footer with Contact Information -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-user"></i>
+                        <span>Dr. Rekha V</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span><a href="mailto:rekha.v@christuniversity.in" style="color: white;">rekha.v@christuniversity.in</a></span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <span><a href="tel:+919980215124" style="color: white;">+91 99802 15124</a></span>
+                    </li>
+                    <li>
+                        <i class="fas fa-university"></i>
+                        <span>CHRIST(Deemed to be University), Bangalore</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>About the Program</h3>
+                <p>This AI-powered training program is designed to help educators, content creators, and professionals leverage artificial intelligence to enhance productivity, creativity, and efficiency in their workflows.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="contact-info">
+                    <li><a href="#program-overview" style="color: white;">Program Overview</a></li>
+                    <li><a href="#modules" style="color: white;">Training Modules</a></li>
+                    <li><a href="#benefits" style="color: white;">Benefits</a></li>
+                    <li><a href="#registration" style="color: white;">Registration</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 AI-Powered Content Creation & Automation Training. All rights reserved. | CHRIST(Deemed to be University)</p>
+        </div>
+    </footer>
+
+    <script>
+        // Modal functionality
+        const enrollButton = document.getElementById('enrollButton');
+        const registrationModal = document.getElementById('registrationModal');
+        const closeModal = document.getElementById('closeModal');
+        const registrationForm = document.getElementById('registrationForm');
+        const thankYouMessage = document.getElementById('thankYouMessage');
+
+        // Show modal when enroll button is clicked
+        enrollButton.addEventListener('click', () => {
+            registrationModal.style.display = 'flex';
+        });
+
+        // Close modal when close button is clicked
+        closeModal.addEventListener('click', () => {
+            registrationModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside the modal content
+        window.addEventListener('click', (event) => {
+            if (event.target === registrationModal) {
+                registrationModal.style.display = 'none';
+            }
+        });
+
+        // Handle form submission
+        registrationForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                jobType: document.getElementById('jobType').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                registrationDate: new Date().toISOString()
+            };
+            
+            // Save registration data
+            saveRegistration(formData);
+            
+            // Show thank you message
+            registrationForm.style.display = 'none';
+            thankYouMessage.style.display = 'block';
+            
+            // Reset form for next use
+            setTimeout(() => {
+                registrationForm.reset();
+                registrationForm.style.display = 'block';
+                thankYouMessage.style.display = 'none';
+                registrationModal.style.display = 'none';
+            }, 3000);
+        });
+
+        // Function to save registration data
+        function saveRegistration(data) {
+            // Get existing registrations from localStorage
+            let registrations = JSON.parse(localStorage.getItem('trainingRegistrations')) || [];
+            
+            // Add new registration
+            registrations.push(data);
+            
+            // Save back to localStorage
+            localStorage.setItem('trainingRegistrations', JSON.stringify(registrations));
+            
+            console.log('Registration saved:', data);
+        }
+
+        // Admin Panel Functionality
+        const showAdminButton = document.getElementById('showAdminButton');
+        const adminPanel = document.getElementById('adminPanel');
+        const viewRegistrationsButton = document.getElementById('viewRegistrations');
+        const exportExcelButton = document.getElementById('exportExcel');
+        const clearDataButton = document.getElementById('clearData');
+        const registrationsContainer = document.getElementById('registrationsContainer');
+        
+        // Toggle admin panel visibility
+        showAdminButton.addEventListener('click', () => {
+            adminPanel.style.display = adminPanel.style.display === 'none' ? 'block' : 'none';
+        });
+        
+        // View registrations in a table
+        viewRegistrationsButton.addEventListener('click', () => {
+            const registrations = JSON.parse(localStorage.getItem('trainingRegistrations')) || [];
+            
+            if (registrations.length === 0) {
+                registrationsContainer.innerHTML = '<p>No registrations found.</p>';
+                return;
+            }
+            
+            let tableHTML = `
+                <table class="registrations-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Job Type</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Registration Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            registrations.forEach(reg => {
+                tableHTML += `
+                    <tr>
+                        <td>${reg.fullName}</td>
+                        <td>${reg.jobType}</td>
+                        <td>${reg.email}</td>
+                        <td>${reg.phone}</td>
+                        <td>${new Date(reg.registrationDate).toLocaleString()}</td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += '</tbody></table>';
+            registrationsContainer.innerHTML = tableHTML;
+        });
+        
+        // Export to Excel using SheetJS
+        exportExcelButton.addEventListener('click', () => {
+            const registrations = JSON.parse(localStorage.getItem('trainingRegistrations')) || [];
+            
+            if (registrations.length === 0) {
+                alert('No registration data found to export.');
+                return;
+            }
+            
+            // Prepare data for Excel
+            const excelData = registrations.map(reg => ({
+                'Name': reg.fullName,
+                'Job Type': reg.jobType,
+                'Email': reg.email,
+                'Phone': reg.phone,
+                'Registration Date': new Date(reg.registrationDate).toLocaleString()
+            }));
+            
+            // Create worksheet
+            const worksheet = XLSX.utils.json_to_sheet(excelData);
+            
+            // Create workbook
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'Registrations');
+            
+            // Export to Excel file
+            XLSX.writeFile(workbook, 'training_registrations.xlsx');
+        });
+        
+        // Clear all data
+        clearDataButton.addEventListener('click', () => {
+            if (confirm('Are you sure you want to delete all registration data? This cannot be undone.')) {
+                localStorage.removeItem('trainingRegistrations');
+                registrationsContainer.innerHTML = '<p>All registration data has been cleared.</p>';
+            }
+        });
+
+        // Simple animation for module cards on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.module-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s, transform 0.5s';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
